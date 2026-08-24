@@ -4,6 +4,7 @@ import LegalFooter from "@/components/LegalFooter";
 import { ArrowLeft, Mail, ShieldCheck, Ticket } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { SUPPORT_EMAIL } from "../../../shared/productInfo";
+import { usePageMeta } from "@/lib/seo";
 
 type Section = "terms" | "privacy" | "commerce" | "contact";
 
@@ -18,6 +19,11 @@ export default function LegalPage() {
   const [, params] = useRoute<{ section: string }>("/legal/:section");
   const section = (params?.section ?? "contact") as Section;
   const meta = pageMeta[section] ?? pageMeta.contact;
+  usePageMeta({
+    title: meta.title,
+    description: `推し活ダイエットの${meta.title}です。`,
+    path: `/legal/${section}`,
+  });
 
   return <div className="min-h-screen bg-[var(--theme-page)] text-slate-900"><header className="border-b border-[var(--theme-border)] bg-white/80"><div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-5"><Link href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 rotate-[-6deg] place-items-center rounded-2xl bg-[var(--theme-primary)] text-white shadow-[3px_3px_0_var(--theme-border)]"><Ticket size={17} /></span><b>推し活ダイエット</b></Link><Link href="/"><Button variant="outline" size="sm"><ArrowLeft size={15} />アプリへ戻る</Button></Link></div></header><main className="mx-auto max-w-4xl px-5 py-12"><p className="text-xs font-bold tracking-[0.2em] text-[var(--theme-primary-strong)]">{meta.eyebrow}</p><h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{meta.title}</h1><p className="mt-3 text-sm text-slate-500">最終更新：2026年8月23日</p><Card className="mt-8 border-0 bg-white shadow-sm"><CardContent className="prose prose-slate max-w-none p-7 text-sm leading-7 sm:p-10">{section === "terms" && <Terms />}{section === "privacy" && <Privacy />}{section === "commerce" && <Commerce />}{section === "contact" && <Contact />}</CardContent></Card></main><LegalFooter /></div>;
 }

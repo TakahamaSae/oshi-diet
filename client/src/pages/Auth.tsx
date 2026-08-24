@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Loader2, Ticket } from "lucide-react";
+import { usePageMeta } from "@/lib/seo";
 
 const PASSWORD_MIN_LENGTH = 8;
 
@@ -23,6 +24,12 @@ async function readAuthResponse(response: Response) {
 }
 
 export default function Auth() {
+  usePageMeta({
+    title: "オンボーディング",
+    description: "推し活ダイエットの登録・ログインページです。",
+    path: "/onboarding",
+    noindex: true,
+  });
   const [mode, setMode] = useState<Mode>("register");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
