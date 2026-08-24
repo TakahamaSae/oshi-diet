@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oshi-diet-app",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-01-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "VITE_APP_ID": "ECtuLF2nYoA8imvetaScvD",
+    "OAUTH_SERVER_URL": "https://api.manus.im"
+  },
+  "assets": {
+    "directory": "./dist/public",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "oshi-diet",
+      "database_id": "caea435e-b4e5-465a-ad80-f8e758f58ab8"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "oshi-diet-user-media"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 23 * * *"]
+  }
+}
