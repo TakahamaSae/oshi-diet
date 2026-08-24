@@ -76,7 +76,7 @@ export function useAuth(options?: UseAuthOptions) {
     if (redirectPath && window.location.pathname === redirectPath) return;
 
     // Navigate at this moment only. User-facing authentication is handled by /auth.
-    window.location.href = redirectPath ?? "/auth";
+    window.location.href = redirectPath ?? "/onboarding";
   }, [
     redirectOnUnauthenticated,
     redirectPath,

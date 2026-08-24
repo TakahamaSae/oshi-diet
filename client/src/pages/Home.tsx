@@ -10,6 +10,7 @@ import { BellRing, BookOpenCheck, CalendarDays, Check, ChevronRight, Cloud, Comp
 import { toast } from "sonner";
 import React, { createElement, type CSSProperties, type ElementType, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "@/contexts/ThemeContext";
+import { usePageMeta } from "@/lib/seo";
 
 export type Tab = "home" | "record" | "training" | "custom" | "finances" | "community" | "plan";
 const today = new Date().toISOString().slice(0, 10);
@@ -25,6 +26,11 @@ const getInitialTab = (): Tab => {
 
 export default function Home() {
   const { user, loading, isAuthenticated, logout } = useAuth();
+  usePageMeta({
+    title: isAuthenticated ? "ダッシュボード" : "推しに会う日を、今日の一歩に",
+    description: "推し活ダイエットは、イベントまでの毎日を体重・睡眠・気分・運動で整える習慣ノートです。無料で始められます。",
+    path: "/",
+  });
   const utils = trpc.useUtils();
   const { preset, fontFamily, fontSize, density, setPreferences } = useTheme();
   const preferencesHydrated = useRef(false);
@@ -99,7 +105,7 @@ export default function Home() {
   const [trainingMode, setTrainingMode] = useState<"standing_travel" | "long_walk" | "remote_event">("standing_travel");
 
   const handleLogin = () => {
-    if (typeof window !== "undefined") window.location.href = "/auth";
+    if (typeof window !== "undefined") window.location.href = "/onboarding";
   };
 
   const data = bootstrap.data;

@@ -52,4 +52,12 @@ describe("独自アカウント認証画面", () => {
     expect((await screen.findByRole("alert")).textContent).toContain("メールアドレスまたはパスワードが違います");
     expect(fetch).toHaveBeenCalledWith("/api/auth/login", expect.objectContaining({ method: "POST", credentials: "same-origin" }));
   });
+
+  it("オンボーディングページ向けのnoindexメタを設定する", () => {
+    render(<Auth />);
+
+    expect(document.title).toBe("オンボーディング | 推し活ダイエット");
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, nofollow");
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`${window.location.origin}/onboarding`);
+  });
 });
